@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# environment variables (IMPORTANT)
+.env
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# runtime files
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# coverage
+coverage/
+
+# build files
+dist/
+build/
+
+# uploads (if you store files locally)
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+# misc
+*.local
