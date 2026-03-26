@@ -9,7 +9,7 @@ import Register from './register.jsx'
 import { Provider } from 'react-redux'
 import { store } from './store/store.js'
 import Auth from './auth/auth.jsx'
-import { ToastContainer } from 'react-toastify'
+import { ToastContainer,Bounce } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import NavigationBar from './nav/navbar.jsx'
 
@@ -17,7 +17,14 @@ createRoot(document.getElementById('root')).render(
   // <StrictMode>
     <Provider store={store}>
       <BrowserRouter>
-      <ToastContainer position="bottom-right" autoClose={3000} />
+      <ToastContainer 
+      position="bottom-right" 
+      autoClose={5000}
+      transition={Bounce}
+      pauseOnFocusLoss
+      hideProgressBar
+      theme="light"
+      />
       <NavigationBar />
         <Routes>
           <Route path="/" element={<Auth><App /></Auth>} />

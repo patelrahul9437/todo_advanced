@@ -33,7 +33,7 @@ const reorderTodo = async (req, res) => {
         }
       }));
 
-      console.log("BULK OPS:", bulkOps);
+      // console.log("BULK OPS:", bulkOps);
 
     if (bulkOps.length === 0) {
       return res.status(400).json({ message: "No valid updates" });
@@ -41,7 +41,7 @@ const reorderTodo = async (req, res) => {
 
     await Todo.bulkWrite(bulkOps);
 
-    console.log("Order updated",bulkOps);
+    // console.log("Order updated",bulkOps);
 
     res.json({ message: "Order updated",bulkOps });
     // res.json({ message: "Order updated" });

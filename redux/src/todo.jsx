@@ -275,21 +275,21 @@ const handleDragEnd = async (event) => {
   order: index
 }));
 
-await axios.put(
-  "http://localhost:3000/api/todo/reorder",
-  { todos: reorderedTodos },
-  {
-    headers: {
-      Authorization: `Bearer ${localStorage.getItem("token")}`
-    }
-  }
-).then((res) => {
-    toast.success("Todo reordered successfully")
-    fetchData()
-}).catch((error) => {
-    toast.error(error.response.data.message)
-})
-};
+      await axios.put(
+        "http://localhost:3000/api/todo/reorder",
+        { todos: reorderedTodos },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`
+          }
+        }
+      ).then((res) => {
+          toast.success(`Todo set to ${newIndex + 1}`)
+          fetchData()
+      }).catch((error) => {
+          toast.error(error.response.data.message)
+      })
+      };
 
     return (
         <>
